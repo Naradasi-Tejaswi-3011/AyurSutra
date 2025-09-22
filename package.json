@@ -1,0 +1,29 @@
+{
+  "name": "ayursutra-backend",
+  "version": "1.0.0",
+  "description": "AyurSutra Panchakarma Management System - Backend API",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server-simple.js",
+    "dev": "nodemon backend/server-simple.js",
+    "backend": "cd backend && node server-simple.js",
+    "frontend": "cd frontend && npm start",
+    "dev:backend": "cd backend && nodemon server-simple.js",
+    "dev:frontend": "cd frontend && npm start",
+    "install:all": "npm install && cd frontend && npm install",
+    "dev:simple": "nodemon backend/server-simple.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2",
+    "dotenv": "^16.0.3",
+    "mongoose": "^7.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  },
+  "keywords": ["ayurveda", "panchakarma", "healthcare", "nodejs", "express"],
+  "author": "AyurSutra Team",
+  "license": "MIT"
+}
