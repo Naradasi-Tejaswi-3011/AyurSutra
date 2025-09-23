@@ -131,9 +131,9 @@ const ChatBot = ({ patientId = 1 }) => {
   }, []);
 
   return (
-    <div className="bg-white rounded-xl shadow-lg border border-green-200 overflow-hidden">
+    <div className="bg-white rounded-xl shadow-lg border border-amber-200 overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-r from-green-500 to-green-600 text-white p-4 flex items-center justify-between">
+      <div className="bg-gradient-to-r from-amber-600 to-orange-600 text-white p-4 flex items-center justify-between">
         <div className="flex items-center">
           <div className="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
             <span className="text-lg">🌿</span>
@@ -159,18 +159,16 @@ const ChatBot = ({ patientId = 1 }) => {
       </div>
 
       {!isOpen && (
-        <div className="p-3 bg-green-50 border-t border-green-100 text-center">
-          <p className="text-sm text-green-700">
-            Assistant is ready to help 🌿 {unreadCount > 0 && `(${unreadCount} new)`}
-          </p>
+        <div className="p-3 bg-amber-50 border-t border-amber-200 text-center">
+          <p className="text-sm text-amber-700">Assistant is ready to help 🌿</p>
         </div>
       )}
 
       {isOpen && (
         <>
           {/* Quick Questions */}
-          <div className="p-4 bg-green-50 border-b border-green-100">
-            <p className="text-xs text-green-700 mb-2 font-medium">Quick Questions:</p>
+          <div className="p-4 bg-gradient-to-br from-amber-50 to-orange-50 border-b border-amber-200">
+            <p className="text-xs text-amber-800 mb-2 font-medium">Quick Questions:</p>
             <div className="grid grid-cols-2 gap-2">
               {[
                 'What is Abhyanga?',
@@ -181,7 +179,7 @@ const ChatBot = ({ patientId = 1 }) => {
                 <button
                   key={i}
                   onClick={() => sendMessage(q)}
-                  className="text-xs bg-white text-green-700 px-2 py-1 rounded-full hover:bg-green-100 transition-colors border border-green-200 text-left truncate"
+                  className="text-xs bg-white text-amber-700 px-2 py-1 rounded-full hover:bg-amber-100 transition-colors border border-amber-300 text-left truncate shadow-sm"
                 >
                   {q.replace('tips', '').trim()}
                 </button>
@@ -201,19 +199,19 @@ const ChatBot = ({ patientId = 1 }) => {
                 <div
                   className={`max-w-xs px-3 py-2 rounded-2xl text-sm ${
                     message.from === 'patient'
-                      ? 'bg-green-500 text-white rounded-br-md'
+                      ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-br-md'
                       : message.isWelcome
-                      ? 'bg-gradient-to-br from-green-100 to-emerald-100 text-green-800 border border-green-200 rounded-bl-md'
-                      : 'bg-white text-gray-800 shadow-sm border border-gray-200 rounded-bl-md'
+                      ? 'bg-gradient-to-br from-amber-100 to-orange-100 text-amber-800 border border-amber-300 rounded-bl-md'
+                      : 'bg-white text-gray-800 shadow-sm border border-amber-200 rounded-bl-md'
                   }`}
                 >
                   {formatMessageText(message.text)}
                   <div
                     className={`text-xs mt-1 opacity-70 ${
                       message.from === 'patient'
-                        ? 'text-green-100'
+                        ? 'text-orange-100'
                         : message.isWelcome
-                        ? 'text-green-600'
+                        ? 'text-amber-600'
                         : 'text-gray-500'
                     }`}
                   >
@@ -231,13 +229,13 @@ const ChatBot = ({ patientId = 1 }) => {
                 <div className="bg-white text-gray-800 shadow-sm border border-gray-200 rounded-2xl rounded-bl-md px-3 py-2 max-w-xs">
                   <div className="flex items-center space-x-1">
                     <div className="flex space-x-1">
-                      <div className="w-2 h-2 bg-green-500 rounded-full animate-bounce"></div>
+                      <div className="w-2 h-2 bg-amber-600 rounded-full animate-bounce"></div>
                       <div
-                        className="w-2 h-2 bg-green-500 rounded-full animate-bounce"
+                        className="w-2 h-2 bg-amber-600 rounded-full animate-bounce"
                         style={{ animationDelay: '0.1s' }}
                       ></div>
                       <div
-                        className="w-2 h-2 bg-green-500 rounded-full animate-bounce"
+                        className="w-2 h-2 bg-amber-600 rounded-full animate-bounce"
                         style={{ animationDelay: '0.2s' }}
                       ></div>
                     </div>
@@ -250,7 +248,7 @@ const ChatBot = ({ patientId = 1 }) => {
           </div>
 
           {/* Input */}
-          <div className="p-4 border-t border-gray-200 bg-white">
+          <div className="p-4 border-t border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50">
             <div className="flex items-center space-x-2">
               <input
                 type="text"
@@ -258,13 +256,13 @@ const ChatBot = ({ patientId = 1 }) => {
                 onChange={(e) => setInputMessage(e.target.value)}
                 onKeyDown={handleInputKeyDown}
                 placeholder="Ask about therapies, diet, preparation..."
-                className="flex-1 border border-gray-300 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                className="flex-1 border border-amber-300 rounded-full px-4 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
                 disabled={isTyping}
               />
               <button
                 onClick={() => sendMessage()}
                 disabled={!inputMessage.trim() || isTyping}
-                className="bg-green-500 text-white rounded-full p-2 hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-full p-2 hover:from-amber-700 hover:to-orange-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -276,7 +274,7 @@ const ChatBot = ({ patientId = 1 }) => {
                 </svg>
               </button>
             </div>
-            <p className="text-xs text-gray-500 mt-2 text-center">
+            <p className="text-xs text-amber-600 mt-2 text-center">
               Personalized guidance for your Panchakarma journey 🌿
             </p>
           </div>

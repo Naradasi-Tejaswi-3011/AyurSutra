@@ -92,39 +92,39 @@ const WellnessTips = () => {
   };
 
   return (
-    <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl shadow-lg p-6 border border-green-200">
+    <div className="bg-gradient-to-br from-amber-100 to-orange-200 rounded-xl shadow-lg p-6 border border-amber-300">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-bold text-gray-800 flex items-center">
+        <h3 className="text-lg font-bold text-amber-900 flex items-center">
           <span className="text-2xl mr-2">🌿</span>
           Daily Wellness Tip
         </h3>
         <div className="flex items-center space-x-2">
           <button
             onClick={prevTip}
-            className="w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-green-50 transition-colors"
+            className="w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-amber-100 transition-colors"
           >
-            <span className="text-green-600">←</span>
+            <span className="text-amber-700">←</span>
           </button>
-          <span className="text-xs text-green-600 font-medium">
+          <span className="text-xs text-amber-800 font-medium">
             {currentTip + 1}/{wellnessTips.length}
           </span>
           <button
             onClick={nextTip}
-            className="w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-green-50 transition-colors"
+            className="w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-amber-100 transition-colors"
           >
-            <span className="text-green-600">→</span>
+            <span className="text-amber-700">→</span>
           </button>
         </div>
       </div>
 
-      <div className="bg-white rounded-lg p-4 mb-4 border border-green-100">
+      <div className="bg-gradient-to-br from-white to-amber-50 rounded-lg p-4 mb-4 border border-amber-200 shadow-sm">
         <div className="flex items-start space-x-3">
           <div className="text-3xl">{currentWellnessTip.icon}</div>
           <div className="flex-1">
-            <h4 className="font-semibold text-gray-800 mb-1">
+            <h4 className="font-semibold text-amber-900 mb-1">
               {currentWellnessTip.title}
             </h4>
-            <p className="text-sm text-gray-600 leading-relaxed">
+            <p className="text-sm text-amber-800 leading-relaxed">
               {currentWellnessTip.tip}
             </p>
           </div>
@@ -133,16 +133,16 @@ const WellnessTips = () => {
 
       <div className="flex items-center justify-between text-xs">
         <div className="flex items-center space-x-3">
-          <span className="bg-green-100 text-green-800 px-2 py-1 rounded-full">
+          <span className="bg-gradient-to-r from-amber-200 to-yellow-300 text-amber-900 px-2 py-1 rounded-full shadow-sm">
             {currentWellnessTip.category}
           </span>
-          <span className="text-gray-500">
+          <span className="text-amber-700">
             {currentWellnessTip.timeOfDay}
           </span>
         </div>
         <div className="flex items-center space-x-1">
-          <div className="w-1 h-1 bg-green-400 rounded-full animate-pulse"></div>
-          <span className="text-gray-400 text-xs">Auto-refresh in 30s</span>
+          <div className="w-1 h-1 bg-amber-500 rounded-full animate-pulse"></div>
+          <span className="text-amber-600 text-xs">Auto-refresh in 30s</span>
         </div>
       </div>
     </div>

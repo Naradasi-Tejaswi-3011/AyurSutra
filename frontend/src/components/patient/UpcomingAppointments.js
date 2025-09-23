@@ -42,13 +42,13 @@ const UpcomingAppointments = () => {
   const getStatusColor = (status) => {
     switch (status) {
       case 'confirmed':
-        return 'bg-green-100 text-green-800 border-green-200';
+        return 'bg-gradient-to-r from-amber-100 to-yellow-200 text-amber-800 border-amber-300';
       case 'pending':
-        return 'bg-yellow-100 text-yellow-800 border-yellow-200';
+        return 'bg-gradient-to-r from-orange-100 to-amber-200 text-orange-800 border-orange-300';
       case 'rescheduled':
-        return 'bg-blue-100 text-blue-800 border-blue-200';
+        return 'bg-gradient-to-r from-yellow-100 to-amber-200 text-yellow-800 border-yellow-300';
       default:
-        return 'bg-gray-100 text-gray-800 border-gray-200';
+        return 'bg-amber-100 text-amber-700 border-amber-200';
     }
   };
 
@@ -91,13 +91,13 @@ const UpcomingAppointments = () => {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-6">
+    <div className="bg-gradient-to-br from-amber-50 to-orange-100 rounded-xl shadow-lg border border-amber-200 p-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-bold text-gray-800 flex items-center">
+        <h3 className="text-lg font-bold text-amber-900 flex items-center">
           <span className="text-xl mr-2">📅</span>
           Upcoming Sessions
         </h3>
-        <button className="text-sm text-green-600 hover:text-green-700 font-medium">
+        <button className="text-sm text-amber-700 hover:text-amber-800 font-medium">
           View All
         </button>
       </div>

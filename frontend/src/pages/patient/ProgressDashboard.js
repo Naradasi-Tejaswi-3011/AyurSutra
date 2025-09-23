@@ -138,64 +138,64 @@ const ProgressDashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 p-4">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">Progress Dashboard</h1>
-          <p className="text-gray-600">Track your Panchakarma journey and wellness progress 🌿</p>
+          <h1 className="text-3xl font-bold text-amber-900 mb-2">Progress Dashboard</h1>
+          <p className="text-amber-700">Track your Panchakarma journey and wellness progress 🌿</p>
         </div>
 
         {/* Progress Overview Card */}
-        <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
+        <div className="bg-gradient-to-br from-amber-50 to-orange-100 rounded-xl shadow-lg border border-amber-200 p-6 mb-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="text-center">
-              <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
+              <div className="bg-gradient-to-br from-amber-200 to-yellow-300 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
                 <span className="text-2xl">🌱</span>
               </div>
-              <h3 className="font-semibold text-gray-800">{progressData?.currentTherapy}</h3>
-              <p className="text-sm text-gray-600 mt-1">Current Therapy</p>
+              <h3 className="font-semibold text-amber-900">{progressData?.currentTherapy}</h3>
+              <p className="text-sm text-amber-700 mt-1">Current Therapy</p>
             </div>
             <div className="text-center">
-              <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
-                <span className="text-2xl font-bold text-blue-600">{progressData?.totalSessions}</span>
+              <div className="bg-gradient-to-br from-orange-200 to-amber-300 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
+                <span className="text-2xl font-bold text-amber-800">{progressData?.totalSessions}</span>
               </div>
-              <h3 className="font-semibold text-gray-800">Total Sessions</h3>
-              <p className="text-sm text-gray-600 mt-1">Recommended</p>
+              <h3 className="font-semibold text-amber-900">Total Sessions</h3>
+              <p className="text-sm text-amber-700 mt-1">Recommended</p>
             </div>
             <div className="text-center">
-              <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
-                <span className="text-2xl font-bold text-green-600">{progressData?.completedSessions}</span>
+              <div className="bg-gradient-to-br from-yellow-200 to-amber-300 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
+                <span className="text-2xl font-bold text-amber-800">{progressData?.completedSessions}</span>
               </div>
-              <h3 className="font-semibold text-gray-800">Completed</h3>
-              <p className="text-sm text-gray-600 mt-1">Sessions Done</p>
+              <h3 className="font-semibold text-amber-900">Completed</h3>
+              <p className="text-sm text-amber-700 mt-1">Sessions Done</p>
             </div>
             <div className="text-center">
-              <div className="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
+              <div className="bg-gradient-to-br from-orange-200 to-yellow-300 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
                 <span className="text-2xl">📅</span>
               </div>
-              <h3 className="font-semibold text-gray-800">{progressData?.nextAppointment}</h3>
-              <p className="text-sm text-gray-600 mt-1">Next Appointment</p>
+              <h3 className="font-semibold text-amber-900">{progressData?.nextAppointment}</h3>
+              <p className="text-sm text-amber-700 mt-1">Next Appointment</p>
             </div>
           </div>
 
           {/* Achievements */}
-          <div className="mt-6 pt-6 border-t border-gray-200">
-            <h4 className="font-semibold text-gray-800 mb-4">Achievements 🏆</h4>
+          <div className="mt-6 pt-6 border-t border-amber-200">
+            <h4 className="font-semibold text-amber-900 mb-4">Achievements 🏆</h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {progressData?.achievements?.map((achievement) => (
                 <div
                   key={achievement.id}
-                  className={`text-center p-3 rounded-lg border-2 transition-all ${
+                  className={`text-center p-3 rounded-lg border-2 transition-all shadow-sm ${
                     achievement.earned
-                      ? 'border-green-300 bg-green-50'
-                      : 'border-gray-200 bg-gray-50'
+                      ? 'border-amber-300 bg-gradient-to-br from-yellow-100 to-amber-100'
+                      : 'border-amber-200 bg-amber-50'
                   }`}
                 >
-                  <div className="text-2xl mb-2">                    {achievement.earned ? achievement.icon : '🔒'}
+                  <div className="text-2xl mb-2">{achievement.earned ? achievement.icon : '🔒'}
                   </div>
                   <p className={`text-xs font-medium ${
-                    achievement.earned ? 'text-green-700' : 'text-gray-500'
+                    achievement.earned ? 'text-amber-800' : 'text-amber-600'
                   }`}>
                     {achievement.title}
                   </p>
@@ -213,18 +213,18 @@ const ProgressDashboard = () => {
             {progressData && <ProgressGraph progressData={progressData} />}
 
             {/* Feedback Form */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-xl font-bold text-gray-800 mb-4">Share Your Feedback 📝</h3>
+            <div className="bg-gradient-to-br from-amber-50 to-orange-100 rounded-xl shadow-lg border border-amber-200 p-6">
+              <h3 className="text-xl font-bold text-amber-900 mb-4">Share Your Feedback 📝</h3>
               <form onSubmit={handleFeedbackSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-amber-800 mb-2">
                       Therapy Type
                     </label>
                     <select
                       value={feedbackForm.therapyType}
                       onChange={(e) => setFeedbackForm(prev => ({ ...prev, therapyType: e.target.value }))}
-                      className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+                      className="w-full border border-amber-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
                     >
                       <option value="General">General</option>
                       <option value="Abhyanga">Abhyanga</option>
@@ -236,7 +236,7 @@ const ProgressDashboard = () => {
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-amber-800 mb-2">
                       Symptom Severity: {feedbackForm.symptomSeverity}/10
                     </label>
                     <input
@@ -245,9 +245,9 @@ const ProgressDashboard = () => {
                       max="10"
                       value={feedbackForm.symptomSeverity}
                       onChange={(e) => setFeedbackForm(prev => ({ ...prev, symptomSeverity: e.target.value }))}
-                      className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
+                      className="w-full h-2 bg-amber-200 rounded-lg appearance-none cursor-pointer slider"
                     />
-                    <div className="flex justify-between text-xs text-gray-500 mt-1">
+                    <div className="flex justify-between text-xs text-amber-600 mt-1">
                       <span>Minimal</span>
                       <span>Moderate</span>
                       <span>Severe</span>
@@ -256,14 +256,14 @@ const ProgressDashboard = () => {
                 </div>
 
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-amber-800 mb-2">
                     How are you feeling today?
                   </label>
                   <textarea
                     value={feedbackForm.notes}
                     onChange={(e) => setFeedbackForm(prev => ({ ...prev, notes: e.target.value }))}
                     placeholder="Share your experience, any side effects, improvements, or concerns..."
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 h-20 focus:outline-none focus:ring-2 focus:ring-green-500"
+                    className="w-full border border-amber-300 rounded-lg px-3 py-2 h-20 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
                     required
                   />
                 </div>
@@ -271,7 +271,7 @@ const ProgressDashboard = () => {
                 <button
                   type="submit"
                   disabled={submittingFeedback}
-                  className="w-full bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-gradient-to-r from-amber-600 to-orange-600 text-white py-2 px-4 rounded-lg hover:from-amber-700 hover:to-orange-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
                 >
                   {submittingFeedback ? 'Submitting...' : 'Submit Feedback 🌿'}
                 </button>
@@ -279,28 +279,28 @@ const ProgressDashboard = () => {
             </div>
 
             {/* Therapy Logs */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-xl font-bold text-gray-800 mb-4">Therapy Logs 📋</h3>
+            <div className="bg-gradient-to-br from-amber-50 to-orange-100 rounded-xl shadow-lg border border-amber-200 p-6">
+              <h3 className="text-xl font-bold text-amber-900 mb-4">Therapy Logs 📋</h3>
               <div className="space-y-4 max-h-80 overflow-y-auto">
                 {therapyLogs.map((log) => (
-                  <div key={log.id} className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                  <div key={log.id} className="bg-white border border-amber-200 rounded-lg p-4 hover:shadow-md transition-all duration-200 hover:border-amber-300">
                     <div className="flex justify-between items-start mb-2">
                       <div className="flex items-center">
-                        <span className="bg-green-100 text-green-800 text-xs font-medium px-2 py-1 rounded">
+                        <span className="bg-gradient-to-r from-amber-200 to-yellow-300 text-amber-900 text-xs font-medium px-2 py-1 rounded">
                           {log.therapyType}
                         </span>
-                        <span className="text-sm text-gray-500 ml-3">{log.date}</span>
+                        <span className="text-sm text-amber-600 ml-3">{log.date}</span>
                       </div>
                     </div>
                     
                     <div className="mb-3">
-                      <h4 className="text-sm font-medium text-gray-700 mb-1">Practitioner Notes:</h4>
-                      <p className="text-sm text-gray-600">{log.practitionerNotes}</p>
+                      <h4 className="text-sm font-medium text-amber-800 mb-1">Practitioner Notes:</h4>
+                      <p className="text-sm text-amber-700">{log.practitionerNotes}</p>
                     </div>
                     
                     <div>
-                      <h4 className="text-sm font-medium text-gray-700 mb-1">Your Feedback:</h4>
-                      <p className="text-sm text-gray-600 italic">"{log.patientFeedback}"</p>
+                      <h4 className="text-sm font-medium text-amber-800 mb-1">Your Feedback:</h4>
+                      <p className="text-sm text-amber-700 italic">"{log.patientFeedback}"</p>
                     </div>
                   </div>
                 ))}
@@ -338,17 +338,19 @@ const ProgressDashboard = () => {
           height: 20px;
           width: 20px;
           border-radius: 50%;
-          background: #10b981;
+          background: linear-gradient(45deg, #d97706, #f59e0b);
           cursor: pointer;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
         
         .slider::-moz-range-thumb {
           height: 20px;
           width: 20px;
           border-radius: 50%;
-          background: #10b981;
+          background: linear-gradient(45deg, #d97706, #f59e0b);
           cursor: pointer;
           border: none;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
       `}</style>
     </div>
